@@ -743,12 +743,155 @@ def apply_custom_style():
         }
 
         /* ==========================================
-           20. ALERTS
+           20. STREAMLIT ALERTS
+           Verified against browser DevTools:
+           stAlert > stAlertContainer >
+           stAlertContentWarning
         ========================================== */
+
+        /* Shared layout for every alert */
 
         [data-testid="stMain"]
         [data-testid="stAlert"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
             border-radius: 12px !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+            background: #EFF6FF !important;
+            border: 1px solid #93C5FD !important;
+            color: #1E40AF !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlertContainer"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            padding: 0.95rem 1.1rem !important;
+            margin: 0 !important;
+            border: none !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            color: inherit !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid^="stAlertContent"] {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            color: inherit !important;
+        }
+
+        /* All alert messages must wrap correctly */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]
+        [data-testid="stMarkdownContainer"],
+        [data-testid="stMain"]
+        [data-testid="stAlert"]
+        [data-testid="stMarkdownContainer"] p {
+            max-width: 100% !important;
+            min-width: 0 !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+            word-break: normal !important;
+            line-height: 1.6 !important;
+            margin: 0 !important;
+        }
+
+        /* Information alerts */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentInfo"]
+        ) {
+            background: #EFF6FF !important;
+            border-color: #93C5FD !important;
+            color: #1E40AF !important;
+        }
+
+        /* Warning alerts */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentWarning"]
+        ) {
+            background: #FFFBEB !important;
+            border-color: #FCD34D !important;
+            color: #92400E !important;
+        }
+
+        /* Success alerts */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentSuccess"]
+        ) {
+            background: #ECFDF5 !important;
+            border-color: #86EFAC !important;
+            color: #166534 !important;
+        }
+
+        /* Error alerts */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentError"]
+        ) {
+            background: #FEF2F2 !important;
+            border-color: #FCA5A5 !important;
+            color: #991B1B !important;
+        }
+
+        /* Force matching text colors for each type */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentInfo"]
+        ) [data-testid="stAlertContainer"],
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentInfo"]
+        ) [data-testid="stAlertContainer"] * {
+            color: #1E40AF !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentWarning"]
+        ) [data-testid="stAlertContainer"],
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentWarning"]
+        ) [data-testid="stAlertContainer"] * {
+            color: #92400E !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentSuccess"]
+        ) [data-testid="stAlertContainer"],
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentSuccess"]
+        ) [data-testid="stAlertContainer"] * {
+            color: #166534 !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentError"]
+        ) [data-testid="stAlertContainer"],
+        [data-testid="stMain"]
+        [data-testid="stAlert"]:has(
+            [data-testid="stAlertContentError"]
+        ) [data-testid="stAlertContainer"] * {
+            color: #991B1B !important;
         }
 
         /* ==========================================
@@ -802,44 +945,6 @@ def apply_custom_style():
                 min-height: 44px !important;
                 padding: 10px 14px !important;
             }
-        }
-
-        /* ==========================================
-           24. ALERT TEXT WRAPPING FIX
-        ========================================== */
-
-        [data-testid="stMain"]
-        [data-testid="stAlert"] {
-            width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-            overflow: hidden !important;
-        }
-
-        [data-testid="stMain"]
-        [data-testid="stAlert"] > div {
-            min-width: 0 !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
-        }
-
-        [data-testid="stMain"]
-        [data-testid="stAlert"]
-        [data-testid="stMarkdownContainer"] {
-            min-width: 0 !important;
-            max-width: 100% !important;
-            overflow-wrap: anywhere !important;
-            white-space: normal !important;
-        }
-
-        [data-testid="stMain"]
-        [data-testid="stAlert"]
-        [data-testid="stMarkdownContainer"] p {
-            white-space: normal !important;
-            overflow-wrap: anywhere !important;
-            word-break: normal !important;
-            max-width: 100% !important;
-            line-height: 1.6 !important;
         }
 
         </style>
