@@ -804,6 +804,44 @@ def apply_custom_style():
             }
         }
 
+        /* ==========================================
+           24. ALERT TEXT WRAPPING FIX
+        ========================================== */
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"] {
+            width: 100% !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"] > div {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            box-sizing: border-box !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]
+        [data-testid="stMarkdownContainer"] {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            overflow-wrap: anywhere !important;
+            white-space: normal !important;
+        }
+
+        [data-testid="stMain"]
+        [data-testid="stAlert"]
+        [data-testid="stMarkdownContainer"] p {
+            white-space: normal !important;
+            overflow-wrap: anywhere !important;
+            word-break: normal !important;
+            max-width: 100% !important;
+            line-height: 1.6 !important;
+        }
+
         </style>
         """,
         unsafe_allow_html=True
