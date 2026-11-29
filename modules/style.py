@@ -744,154 +744,187 @@ def apply_custom_style():
 
         /* ==========================================
            20. STREAMLIT ALERTS
-           Verified against browser DevTools:
-           stAlert > stAlertContainer >
-           stAlertContentWarning
+           Cross-version alert styling
         ========================================== */
 
-        /* Shared layout for every alert */
+        /*
+           Streamlit can apply its alert colors to
+           the outer element, an inner container,
+           or both. These rules explicitly cover
+           all three levels.
+        */
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"] {
-            width: 100% !important;
-            max-width: 100% !important;
+        div[data-testid="stAlert"],
+        div[data-testid="stAlertContainer"],
+        div[data-testid^="stAlertContent"] {
             box-sizing: border-box !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+        }
+
+        div[data-testid="stAlert"] {
+            width: 100% !important;
             border-radius: 12px !important;
             overflow: hidden !important;
             padding: 0 !important;
+            margin: 0.25rem 0 !important;
             background: #EFF6FF !important;
+            background-color: #EFF6FF !important;
             border: 1px solid #93C5FD !important;
             color: #1E40AF !important;
+            box-shadow: none !important;
         }
 
-        [data-testid="stMain"]
-        [data-testid="stAlertContainer"] {
+        div[data-testid="stAlertContainer"] {
             width: 100% !important;
-            max-width: 100% !important;
-            box-sizing: border-box !important;
             padding: 0.95rem 1.1rem !important;
             margin: 0 !important;
-            border: none !important;
+            border: 0 !important;
+            border-radius: inherit !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            color: inherit !important;
+            box-shadow: none !important;
+        }
+
+        div[data-testid^="stAlertContent"] {
+            width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
             background: transparent !important;
             background-color: transparent !important;
             color: inherit !important;
         }
 
-        [data-testid="stMain"]
-        [data-testid^="stAlertContent"] {
-            min-width: 0 !important;
-            max-width: 100% !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            border: none !important;
-            color: inherit !important;
-        }
+        /*
+           Force message text to remain visible
+           regardless of the Streamlit theme.
+        */
 
-        /* All alert messages must wrap correctly */
-
-        [data-testid="stMain"]
-        [data-testid="stAlert"]
+        div[data-testid="stAlert"]
         [data-testid="stMarkdownContainer"],
-        [data-testid="stMain"]
-        [data-testid="stAlert"]
-        [data-testid="stMarkdownContainer"] p {
-            max-width: 100% !important;
-            min-width: 0 !important;
+        div[data-testid="stAlert"]
+        [data-testid="stMarkdownContainer"] *,
+        div[data-testid="stAlert"] p,
+        div[data-testid="stAlert"] span {
+            color: inherit !important;
+            -webkit-text-fill-color: currentColor !important;
             white-space: normal !important;
             overflow-wrap: anywhere !important;
             word-break: normal !important;
             line-height: 1.6 !important;
+        }
+
+        div[data-testid="stAlert"]
+        [data-testid="stMarkdownContainer"] p {
             margin: 0 !important;
         }
 
-        /* Information alerts */
+        /* INFO — blue */
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentInfo"]
-        ) {
+        ),
+        div[data-testid="stAlert"]:has(
+            [data-testid="stAlertContentInfo"]
+        ) > div {
             background: #EFF6FF !important;
+            background-color: #EFF6FF !important;
+            color: #1E40AF !important;
             border-color: #93C5FD !important;
-            color: #1E40AF !important;
         }
 
-        /* Warning alerts */
+        /* WARNING — amber */
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentWarning"]
-        ) {
+        ),
+        div[data-testid="stAlert"]:has(
+            [data-testid="stAlertContentWarning"]
+        ) > div {
             background: #FFFBEB !important;
-            border-color: #FCD34D !important;
+            background-color: #FFFBEB !important;
             color: #92400E !important;
+            border-color: #FCD34D !important;
         }
 
-        /* Success alerts */
+        /* SUCCESS — green */
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentSuccess"]
-        ) {
+        ),
+        div[data-testid="stAlert"]:has(
+            [data-testid="stAlertContentSuccess"]
+        ) > div {
             background: #ECFDF5 !important;
-            border-color: #86EFAC !important;
+            background-color: #ECFDF5 !important;
             color: #166534 !important;
+            border-color: #86EFAC !important;
         }
 
-        /* Error alerts */
+        /* ERROR — red */
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentError"]
-        ) {
+        ),
+        div[data-testid="stAlert"]:has(
+            [data-testid="stAlertContentError"]
+        ) > div {
             background: #FEF2F2 !important;
-            border-color: #FCA5A5 !important;
+            background-color: #FEF2F2 !important;
             color: #991B1B !important;
+            border-color: #FCA5A5 !important;
         }
 
-        /* Force matching text colors for each type */
+        /*
+           Apply the corresponding text colors
+           directly to nested message elements.
+        */
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentInfo"]
-        ) [data-testid="stAlertContainer"],
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        ) [data-testid="stMarkdownContainer"],
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentInfo"]
-        ) [data-testid="stAlertContainer"] * {
+        ) [data-testid="stMarkdownContainer"] * {
             color: #1E40AF !important;
         }
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentWarning"]
-        ) [data-testid="stAlertContainer"],
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        ) [data-testid="stMarkdownContainer"],
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentWarning"]
-        ) [data-testid="stAlertContainer"] * {
+        ) [data-testid="stMarkdownContainer"] * {
             color: #92400E !important;
         }
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentSuccess"]
-        ) [data-testid="stAlertContainer"],
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        ) [data-testid="stMarkdownContainer"],
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentSuccess"]
-        ) [data-testid="stAlertContainer"] * {
+        ) [data-testid="stMarkdownContainer"] * {
             color: #166534 !important;
         }
 
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentError"]
-        ) [data-testid="stAlertContainer"],
-        [data-testid="stMain"]
-        [data-testid="stAlert"]:has(
+        ) [data-testid="stMarkdownContainer"],
+        div[data-testid="stAlert"]:has(
             [data-testid="stAlertContentError"]
-        ) [data-testid="stAlertContainer"] * {
+        ) [data-testid="stMarkdownContainer"] * {
             color: #991B1B !important;
+        }
+
+        /*
+           Some Streamlit versions attach alert
+           styling to a role="alert" element.
+        */
+
+        [role="alert"][data-testid="stAlert"] {
+            isolation: isolate;
         }
 
         /* ==========================================
